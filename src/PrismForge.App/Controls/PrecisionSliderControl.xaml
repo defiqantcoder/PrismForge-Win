@@ -1,0 +1,34 @@
+<UserControl x:Class="PrismForge.App.Controls.PrecisionSliderControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="0,4">
+        <Grid Margin="0,0,0,2">
+            <TextBlock x:Name="LabelText"
+                       Foreground="{StaticResource OnSurfaceBrush}"
+                       FontFamily="{StaticResource UiFont}"
+                       FontSize="12.5"
+                       FontWeight="Medium"
+                       HorizontalAlignment="Left" />
+            <TextBlock x:Name="ValueText"
+                       Foreground="{StaticResource PrimaryBrush}"
+                       FontFamily="{StaticResource MonoFont}"
+                       FontSize="12"
+                       FontWeight="Medium"
+                       HorizontalAlignment="Right" />
+        </Grid>
+        <Grid Height="24" MouseLeftButtonDown="OnTrackDoubleClick">
+            <Rectangle x:Name="MidpointTick"
+                       Width="1.5" Height="10"
+                       Fill="{StaticResource OutlineBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       IsHitTestVisible="False"
+                       Visibility="Collapsed" />
+            <Slider x:Name="InnerSlider"
+                    Style="{StaticResource PrismSlider}"
+                    ValueChanged="OnSliderValueChanged"
+                    Thumb.DragStarted="OnSliderDragStarted"
+                    Thumb.DragCompleted="OnSliderDragCompleted" />
+        </Grid>
+    </StackPanel>
+</UserControl>

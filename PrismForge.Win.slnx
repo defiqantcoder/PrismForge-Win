@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PrismForge.App/PrismForge.App.csproj" />
+    <Project Path="src/PrismForge.Core/PrismForge.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PrismForge.Core.Tests/PrismForge.Core.Tests.csproj" />
+  </Folder>
+</Solution>

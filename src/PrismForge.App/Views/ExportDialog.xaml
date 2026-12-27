@@ -1,0 +1,123 @@
+<Window x:Class="PrismForge.App.Views.ExportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctrl="clr-namespace:PrismForge.App.Controls"
+        Title="Export Photo — PrismForge"
+        Width="460" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource SheetSurfaceBrush}"
+        Foreground="{StaticResource OnSurfaceBrush}"
+        FontFamily="{StaticResource UiFont}">
+    <Border Padding="24" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
+        <StackPanel>
+            <!-- Header -->
+            <TextBlock Text="Export Photo" FontSize="20" FontWeight="Bold" FontFamily="{StaticResource DisplayFont}" />
+            <TextBlock x:Name="MetaSubtitle" Margin="0,4,0,18"
+                       Foreground="{StaticResource OnSurfaceVariantBrush}"
+                       FontFamily="{StaticResource MonoFont}" FontSize="12" />
+
+            <!-- Format Selector -->
+            <TextBlock Text="Format" FontSize="12" FontWeight="Medium" Foreground="{StaticResource OnSurfaceVariantBrush}" Margin="0,0,0,8" />
+            <Border Background="{StaticResource CardSurfaceBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="3" Margin="0,0,0,16">
+                <UniformGrid Columns="3">
+                    <RadioButton x:Name="FmtJpeg" Content="JPEG" GroupName="Fmt" IsChecked="True" Checked="OnFormatChanged" Cursor="Hand">
+                        <RadioButton.Template>
+                            <ControlTemplate TargetType="RadioButton">
+                                <Border x:Name="Bd" CornerRadius="8" Padding="0,8" Background="Transparent">
+                                    <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="13"
+                                               Foreground="{StaticResource OnSurfaceVariantBrush}" x:Name="Txt" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{StaticResource VioletAccentBrush}" />
+                                        <Setter TargetName="Txt" Property="Foreground" Value="#EDE0FF" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </RadioButton.Template>
+                    </RadioButton>
+                    <RadioButton x:Name="FmtPng" Content="PNG" GroupName="Fmt" Checked="OnFormatChanged" Cursor="Hand">
+                        <RadioButton.Template>
+                            <ControlTemplate TargetType="RadioButton">
+                                <Border x:Name="Bd" CornerRadius="8" Padding="0,8" Background="Transparent">
+                                    <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="13"
+                                               Foreground="{StaticResource OnSurfaceVariantBrush}" x:Name="Txt" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{StaticResource VioletAccentBrush}" />
+                                        <Setter TargetName="Txt" Property="Foreground" Value="#EDE0FF" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </RadioButton.Template>
+                    </RadioButton>
+                    <RadioButton x:Name="FmtWebP" Content="WebP" GroupName="Fmt" Checked="OnFormatChanged" Cursor="Hand">
+                        <RadioButton.Template>
+                            <ControlTemplate TargetType="RadioButton">
+                                <Border x:Name="Bd" CornerRadius="8" Padding="0,8" Background="Transparent">
+                                    <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="13"
+                                               Foreground="{StaticResource OnSurfaceVariantBrush}" x:Name="Txt" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{StaticResource VioletAccentBrush}" />
+                                        <Setter TargetName="Txt" Property="Foreground" Value="#EDE0FF" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </RadioButton.Template>
+                    </RadioButton>
+                </UniformGrid>
+            </Border>
+
+            <!-- Quality Slider -->
+            <StackPanel x:Name="QualityPanel" Margin="0,0,0,14">
+                <ctrl:PrecisionSliderControl x:Name="QualitySlider"
+                                             Label="Quality"
+                                             Minimum="50" Maximum="100"
+                                             Value="95" DefaultValue="95"
+                                             ValueDisplay="95%" />
+            </StackPanel>
+
+            <!-- Privacy Toggles -->
+            <Border Background="{StaticResource CardSurfaceBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="14" Margin="0,0,0,16">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <CheckBox x:Name="StripExifToggle" Style="{StaticResource ObsidianToggle}" DockPanel.Dock="Right" IsChecked="True" />
+                        <StackPanel>
+                            <TextBlock Text="Remove EXIF &amp; GPS Data" FontWeight="SemiBold" FontSize="13" />
+                            <TextBlock Text="Recommended for privacy. Strips camera &amp; location metadata." FontSize="11.5" Foreground="{StaticResource OnSurfaceVariantBrush}" Margin="0,2,12,0" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Separator Background="{StaticResource CardBorderBrush}" Margin="0,0,0,12" />
+                    <DockPanel>
+                        <CheckBox x:Name="KeepSrgbToggle" Style="{StaticResource ObsidianToggle}" DockPanel.Dock="Right" IsChecked="True" />
+                        <StackPanel>
+                            <TextBlock Text="Keep sRGB Color Space" FontWeight="SemiBold" FontSize="13" />
+                            <TextBlock Text="Consistent color rendering across browsers &amp; apps." FontSize="11.5" Foreground="{StaticResource OnSurfaceVariantBrush}" Margin="0,2,12,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Output Folder -->
+            <TextBlock Text="Destination Folder" FontSize="12" FontWeight="Medium" Foreground="{StaticResource OnSurfaceVariantBrush}" Margin="0,0,0,6" />
+            <DockPanel Margin="0,0,0,16">
+                <Button Content="Browse…" Style="{StaticResource OutlinedButton}" DockPanel.Dock="Right" Margin="8,0,0,0" Click="OnBrowseFolder" />
+                <TextBox x:Name="FolderTextBox" Style="{StaticResource StudioTextBox}" IsReadOnly="True" FontFamily="{StaticResource MonoFont}" FontSize="11.5" />
+            </DockPanel>
+
+            <!-- Status / Feedback -->
+            <TextBlock x:Name="FeedbackText" Margin="0,0,0,12" FontSize="12" Foreground="{StaticResource StatusOfflineBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+
+            <!-- Actions -->
+            <DockPanel LastChildFill="False">
+                <Button Content="Cancel" Style="{StaticResource OutlinedButton}" DockPanel.Dock="Left" Click="OnCancel" />
+                <Button x:Name="SaveAsBtn" Content="Save As…" Style="{StaticResource OutlinedButton}" DockPanel.Dock="Right" Margin="8,0,0,0" Click="OnSaveAs" />
+                <Button x:Name="SaveBtn" Content="Save to Folder" Style="{StaticResource PrimaryButton}" DockPanel.Dock="Right" Click="OnSave" />
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</Window>
