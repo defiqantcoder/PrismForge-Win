@@ -39,7 +39,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: tests/PrismForge.Core.Tests/TestResults/
@@ -48,7 +48,7 @@ jobs:
         run: dotnet publish src/PrismForge.App/PrismForge.App.csproj -c Release -r win-x64 --no-self-contained -o publish/PrismForge-win-x64
 
       - name: Upload Windows build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: PrismForge-win-x64
           path: publish/PrismForge-win-x64/
